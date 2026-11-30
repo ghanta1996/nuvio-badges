@@ -1,6 +1,6 @@
 # Nuvio Fusion Badges
 
-**91 badges · 10 categories · 88 original graphics · Neutral gray borders**
+**91 badges · 10 categories · 88 original graphics + 3 matching language graphics · Neutral gray borders**
 
 Original graphical styling, independent hosting on GitHub, and improved language, Dolby Atmos and channel detection.
 
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges.json
 
 ## Badge gallery
 
-All original PNGs are preserved. The gallery uses a dark background and neutral gray outlines for visibility in GitHub's light and dark themes.
+All original PNGs are preserved. TEL, TAM and HIN now use matching outlined white graphical badges. The gallery uses a dark background and neutral gray outlines for visibility in GitHub's light and dark themes.
 
 ### Resolution (3)
 
@@ -107,10 +107,11 @@ Atmos is not inferred from generic E-AC-3 or TrueHD. Metadata may omit JOC, and 
 ## Customize and build
 
 - `pack.json` — editable rules and styles.
-- `assets/` — unchanged original PNGs.
+- `assets/` — original PNGs and three custom language PNGs.
 - `assets-manifest.json` — SHA-256 hashes of all images.
 - `badges.json` — generated public import manifest.
 - `build.py` — validation and static manifest generator.
+- `language_assets.py` — generates the three custom language graphics (macOS Arial Black and ImageMagick).
 - `preview.py` — gallery generator (ImageMagick and Helvetica on macOS).
 
 ```sh

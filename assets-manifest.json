@@ -350,5 +350,17 @@
   "l-mu": {
     "path": "assets/l-mu.png",
     "sha256": "8c0213af2631694656ad6e588e39a1bb6849b346a5d7f3ce709100bec021b5b5"
+  },
+  "custom-telugu": {
+    "path": "assets/custom-telugu.png",
+    "sha256": "b3e2d61710b7c5931ac561e03e1447e78381049d6756502d5c2f677c56e16aaa"
+  },
+  "custom-tamil": {
+    "path": "assets/custom-tamil.png",
+    "sha256": "e6a40abdef9a99b7aea8a8262345b41fa2261ed10ddb886bbe24ca0277240057"
+  },
+  "l-hi": {
+    "path": "assets/l-hi.png",
+    "sha256": "770328457604077ababd5bac73febc7efb6a1f8da899a8b051de565eb973a848"
   }
 }

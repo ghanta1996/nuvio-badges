@@ -742,7 +742,8 @@
       "tagColor": "transparent",
       "tagStyle": "filled and bordered",
       "textColor": "#FFFFFF",
-      "borderColor": "#858283"
+      "borderColor": "#858283",
+      "imageURL": "assets/custom-telugu.png"
     },
     {
       "id": "custom-tamil",
@@ -752,7 +753,8 @@
       "tagColor": "transparent",
       "tagStyle": "filled and bordered",
       "textColor": "#FFFFFF",
-      "borderColor": "#858283"
+      "borderColor": "#858283",
+      "imageURL": "assets/custom-tamil.png"
     },
     {
       "id": "l-hi",
@@ -762,7 +764,8 @@
       "tagColor": "transparent",
       "tagStyle": "filled and bordered",
       "textColor": "#FFFFFF",
-      "borderColor": "#858283"
+      "borderColor": "#858283",
+      "imageURL": "assets/l-hi.png"
     },
     {
       "id": "l-en",
