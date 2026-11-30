@@ -28,6 +28,22 @@ https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges.json
 
 [Open raw badge JSON](https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges.json) · No local server, credentials or BingeCat API dependency.
 
+## Performance optimized (v2)
+
+For a fresh import, use the versioned manifest:
+
+```text
+https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges-v2.json
+```
+
+| Metric | Previous | Optimized |
+| --- | ---: | ---: |
+| Total image payload (91 PNGs) | 505,482 B | 347,536 B |
+| Maximum image bounds | 1,332 × 320 px | 384 × 96 px |
+| JSON manifest | 53,386 B | 47,662 B |
+
+Image payload reduced by **31.2%**; 18 oversized images were downscaled with Lanczos filtering. Smaller images are recompressed only when decoded pixels are unchanged and the result is smaller. The original artwork is retained in `assets/`, while the served images live in `assets/optimized/`. Content hashes in filenames prevent stale images when artwork changes. All badge rules, groups, styles and ordering are unchanged. GitHub raw HTTP cache policy is controlled by GitHub; actual playback loading speed depends on the client and network.
+
 ## Badge gallery
 
 All original PNGs are preserved. TEL, TAM and HIN now use matching outlined white graphical badges. The gallery uses a dark background and neutral gray outlines for visibility in GitHub's light and dark themes.
@@ -112,12 +128,15 @@ Atmos is not inferred from generic E-AC-3 or TrueHD. Metadata may omit JOC, and 
 - `badges.json` — generated public import manifest.
 - `build.py` — validation and static manifest generator.
 - `language_assets.py` — generates the three custom language graphics (macOS Arial Black and ImageMagick).
+- `optimize.py` — generates content-addressed, size-limited PNGs (ImageMagick).
 - `preview.py` — gallery generator (ImageMagick and Helvetica on macOS).
 
 ```sh
+python3 optimize.py
 python3 build.py --verify
 python3 build.py --base-url https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main
 cp dist/badges.json badges.json
+# For a new release, publish a new versioned manifest filename.
 python3 preview.py
 ```
 

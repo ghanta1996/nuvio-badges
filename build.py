@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a portable Nuvio Fusion pack for any static HTTP(S) host."""
-import argparse, copy, hashlib, json, pathlib, re, shutil
+import argparse, copy, hashlib, json, pathlib, re, shutil, struct
 from urllib.parse import urlsplit
 ROOT = pathlib.Path(__file__).resolve().parent
 
@@ -21,6 +21,12 @@ def verify():
             data = path.read_bytes()
             assert data.startswith(b'\x89PNG\r\n\x1a\n')
             assert hashlib.sha256(data).hexdigest() == entry['sha256']
+            if entry.get('sourcePath'):
+                source = ROOT / entry['sourcePath']
+                assert hashlib.sha256(source.read_bytes()).hexdigest() == entry['sourceSha256']
+                w,h = struct.unpack('>II',data[16:24])
+                assert w <= 384 and h <= 96
+                assert entry['sha256'][:12] in path.name
     assert set(manifest) == {f['id'] for f in pack['filters'] if f.get('imageURL')}
     fs = {f['name']: f for f in pack['filters']}
     tests = {'[TEL+TAM+HIN]': {'TEL','TAM','HIN'}, 'Telugu.Subtitles': set(), 'Dolby Atmos': {'Atmos'}, 'E-AC-3 JOC 5.1': {'Atmos','5.1'}, 'TrueHD 7.1 Atmos': {'Atmos','7.1'}, 'EAC3 5.1': {'5.1'}, '5.0':set(), '8.1':set(), '7.0':set()}
@@ -28,7 +34,7 @@ def verify():
     for sample, expected in tests.items():
         actual = {n for n in focus if re.search(fs[n]['pattern'],sample)}
         assert actual == expected, (sample,actual,expected)
-    print(f"Verified {len(ids)} filters, {len(groups)} groups, {len(manifest)} original PNG assets, {len(tests)} regression cases.")
+    print(f"Verified {len(ids)} filters, {len(groups)} groups, {len(manifest)} PNG assets, {len(tests)} regression cases.")
     return pack
 
 def build(base):
@@ -40,7 +46,7 @@ def build(base):
     shutil.copytree(ROOT / 'assets', out / 'assets', dirs_exist_ok=True)
     for f in pack['filters']:
         if f.get('imageURL'): f['imageURL'] = base.rstrip('/') + '/' + f['imageURL']
-    (out / 'badges.json').write_text(json.dumps(pack,indent=2,ensure_ascii=False)+'\n')
+    (out / 'badges.json').write_text(json.dumps(pack,separators=(',',':'),ensure_ascii=False)+'\n')
     print('Import URL:',base.rstrip('/')+'/badges.json')
 
 if __name__ == '__main__':
