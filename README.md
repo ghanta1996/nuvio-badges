@@ -1,24 +1,127 @@
-# Nuvio badges — neutral borders
+# Nuvio Fusion Badges
 
-Community-accessible personal configuration based on the currently configured BingeCat-based Fusion pack, with neutral gray (#858283) borders and group colors. Original PNG bytes, shapes, graphic colors, typography, detection rules and ordering are preserved. No BingeCat URLs or account credentials are required at runtime.
+**91 badges · 10 categories · 88 original graphics · Neutral gray borders**
 
-- `pack.json`: portable Fusion groups and filters, with repository-relative asset paths.
-- `assets/`: original PNGs, copied from the active pack's published asset URLs.
-- `assets-manifest.json`: SHA-256 checksums for every image.
-- `build.py`: standard-library-only validation and deployment script.
+Original graphical styling, independent hosting on GitHub, and improved language, Dolby Atmos and channel detection.
 
-## Direct GitHub import
+## Preview
 
-Import `https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges.json` directly in Nuvio. The JSON references the original PNGs stored in this repository. No local server is required. GitHub availability and internet access are required.
+**4K cinema / lossless audio**
 
-To regenerate after edits: `python3 build.py --base-url https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main && cp dist/badges.json badges.json`. Commit the updated JSON and assets.
+![Cinema badge example](docs/example-cinema.png)
 
-## Optional local hosting
+**Streaming / multilingual audio**
 
-Run `python3 build.py --verify`, then `python3 build.py --base-url http://YOUR_LAN_HOST:8092`. Serve only the generated `dist/` directory: `python3 -m http.server 8092 --bind YOUR_LAN_HOST --directory dist`. Import `http://YOUR_LAN_HOST:8092/badges.json` in Nuvio's Fusion badge URL settings. Use the same URL for the separate player badge pack if supported. For a remote deployment, build with your actual HTTPS static-host base URL. A private GitHub raw URL cannot be fetched anonymously by Nuvio; do not embed access tokens.
+![Streaming badge example](docs/example-streaming.png)
 
-The LAN host must remain reachable for image loads. Rebuild whenever the host address changes; reimport after changes. No internet connection or BingeCat service is needed by this pack once hosted. Matching is metadata-based: Atmos needs an explicit Atmos or JOC indicator; 5.1/7.1 are independent channel rules. Actual Nuvio group precedence and player rendering must be tested on-device.
+These illustrative combinations use the actual bundled artwork, not TV screenshots. Nuvio determines the badges shown for each stream.
 
-## Attribution and distribution
+## Install
 
-The original badge graphics and baseline rule configuration are from BingeCat and their respective trademark/artwork owners. This is an independently maintained configuration, not an official BingeCat project. No redistribution license was verified. The original artwork and baseline rules retain their respective rights; publication does not imply a license to reuse them. Contact the repository owner with rights concerns. No license is asserted over third-party assets.
+1. Open Nuvio → Settings → Layout → Fusion badge URLs.
+2. Import the following URL and select it as active.
+3. Enable **Show in player** and choose **Same as stream badges** under Player badges.
+
+```text
+https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges.json
+```
+
+[Open raw badge JSON](https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main/badges.json) · No local server, credentials or BingeCat API dependency.
+
+## Badge gallery
+
+All original PNGs are preserved. The gallery uses a dark background and neutral gray outlines for visibility in GitHub's light and dark themes.
+
+### Resolution (3)
+
+![Resolution badges](docs/gr.png)
+
+### Release (4)
+
+![Release badges](docs/grl.png)
+
+### Visual (12)
+
+![Visual badges](docs/gv.png)
+
+### Encoder (3)
+
+![Encoder badges](docs/gvc.png)
+
+### Audio (13)
+
+![Audio badges](docs/ga.png)
+
+### Channels (4)
+
+![Channels badges](docs/gc.png)
+
+### Streaming (9)
+
+![Streaming badges](docs/gs.png)
+
+### Special Tags (5)
+
+![Special Tags badges](docs/gst.png)
+
+### Quality (9)
+
+![Quality badges](docs/gq.png)
+
+### Language (29)
+
+![Language badges](docs/gl.png)
+
+## Matching logic
+
+| Category | Detection approach |
+| --- | --- |
+| Resolution | 2160p / 4K / UHD, 1080p / FHD, 720p |
+| Release | Remux, BluRay, WebDL, WebRip |
+| Visual | HDR variants, Dolby Vision, IMAX, SDR, combined audio/video markers |
+| Encoder | HEVC / x265 / H.265, AVC / x264 / H.264, AV1 |
+| Audio | Codec and format tokens; explicit Atmos or JOC required for Atmos |
+| Channels | Independent, exact 5.1 and 7.1 matching |
+| Streaming | Streaming service identifiers |
+| Quality / special tags | Original release heuristics retained |
+| Languages | Telugu/TEL, Tamil/TAM, Hindi/HIN; plus-separated tags supported, explicit subtitle suffixes excluded |
+
+### Regression examples
+
+The following are matches for the six customized rules, not the full output of Nuvio's matcher.
+
+| Example metadata | Expected matches |
+| --- | --- |
+| `[TEL+TAM+HIN]` | `TEL` + `TAM` + `HIN` |
+| `Telugu.Subtitles` | None |
+| `Dolby Atmos` | `Atmos` |
+| `E-AC-3 JOC 5.1` | `Atmos` + `5.1` |
+| `TrueHD 7.1 Atmos` | `Atmos` + `7.1` |
+| `EAC3 5.1` | `5.1` |
+| `5.0` | None |
+| `8.1` | None |
+| `7.0` | None |
+
+Atmos is not inferred from generic E-AC-3 or TrueHD. Metadata may omit JOC, and the badge does not establish actual HDMI passthrough. Nuvio controls group precedence and player rendering.
+
+## Customize and build
+
+- `pack.json` — editable rules and styles.
+- `assets/` — unchanged original PNGs.
+- `assets-manifest.json` — SHA-256 hashes of all images.
+- `badges.json` — generated public import manifest.
+- `build.py` — validation and static manifest generator.
+- `preview.py` — gallery generator (ImageMagick and Helvetica on macOS).
+
+```sh
+python3 build.py --verify
+python3 build.py --base-url https://raw.githubusercontent.com/ghanta1996/nuvio-badges/main
+cp dist/badges.json badges.json
+python3 preview.py
+```
+
+Commit the updated files and reimport the pack in Nuvio. GitHub raw content may be cached briefly.
+
+## Attribution
+
+Based on the BingeCat Fusion pack. Original artwork and baseline rules belong to their respective creators and trademark owners. This is an independently maintained configuration, not an official BingeCat project. Redistribution licensing has not been verified; no license over third-party artwork is asserted. Contact the repository owner for rights concerns.
